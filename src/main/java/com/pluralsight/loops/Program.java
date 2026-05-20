@@ -1,14 +1,14 @@
 package com.pluralsight.loops;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileReader;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Scanner;
 
 public class Program
 {
+    static Scanner input = new Scanner(System.in);
+
     public static void main()
     {
         ArrayList<Person> people = createArrayList();
@@ -21,6 +21,9 @@ public class Program
         System.out.println(calculateAverageAgeLoop(people));
         System.out.println(calculateLowestAgeLoop(people));
         System.out.println(calculateHighestAgeLoop(people));
+
+        Person searchedPerson = searchByNameLoop(people);
+        System.out.println(searchedPerson.getFullName() + ", Age: " + searchedPerson.getAge());
     }
 
     public static ArrayList<Person> createArrayList()
@@ -108,5 +111,32 @@ public class Program
             }
         }
         return age;
+    }
+
+    public static Person searchByNameLoop(ArrayList<Person> people)
+    {
+        System.out.println("Enter a name to search (first or last): ");
+        String userInput = input.nextLine();
+
+        Person searchedPerson = new Person();
+
+        boolean isFound = false;
+
+        for(Person currentPerson : people)
+        {
+            if(currentPerson.getFullName().toLowerCase().contains(userInput.toLowerCase()))
+            {
+                searchedPerson = currentPerson; //will always match to the last person in the list
+                                                //that has a match... this is ok for now.
+                isFound = true;
+            }
+
+            if (!isFound)
+            {
+                searchedPerson.setFirstName("PERSON NOT");
+                searchedPerson.setLastName("FOUND");
+            }
+        }
+        return searchedPerson;
     }
 }
