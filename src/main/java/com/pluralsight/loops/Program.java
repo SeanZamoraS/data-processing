@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Program
 {
@@ -16,6 +17,10 @@ public class Program
         {
             System.out.println(person.getFullName());
         }
+
+        System.out.println(calculateAverageAgeLoop(people));
+        System.out.println(calculateLowestAgeLoop(people));
+        System.out.println(calculateHighestAgeLoop(people));
     }
 
     public static ArrayList<Person> createArrayList()
@@ -53,5 +58,55 @@ public class Program
             System.out.println("Bruh");
         }
         return people;
+    }
+
+    public static int calculateAverageAgeLoop(ArrayList<Person> people)
+    {
+        int age = 0;
+        int count = 0;
+        for(Person currentPerson : people)
+        {
+            age += currentPerson.getAge();
+            count++;
+        }
+        return age/count; //integer, rounds. this is ok for now
+    }
+
+    public static int calculateLowestAgeLoop(ArrayList<Person> people)
+    {
+        int age = 0;
+
+        for(int i = 0; i < people.size(); i++)
+        {
+            if(i == 0)
+            {
+                age = people.get(0).getAge();
+                continue;
+            }
+            if(people.get(i).getAge() < age)
+            {
+                age = people.get(i).getAge();
+            }
+        }
+        return age;
+    }
+
+    public static int calculateHighestAgeLoop(ArrayList<Person> people)
+    {
+        int age = 0;
+
+        for(int i = 0; i < people.size(); i++)
+        {
+            if(i == 0)
+            {
+                age = people.get(0).getAge();
+                continue;
+            }
+            if(people.get(i).getAge() > age)
+            {
+                age = people.get(i).getAge();
+            }
+        }
+        return age;
     }
 }
